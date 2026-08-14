@@ -31,19 +31,7 @@ dsh plugin --profile web add file:/绝对路径/dsh-session-html-export
 dsh web
 ```
 
-**方式三（给其他人用 / 正式分发）：GitHub / npm 一条命令**
-
-```bash
-# GitHub（本仓库）
-dsh plugin --profile web add github:DeltaFROST141/dsh-session-html-export
-
-# 或 npm 发布后
-dsh plugin --profile web add dsh-session-html-export
-```
-
-升级走版本号（`dsh plugin add` 重跑即取最新版），安装后同样重启 `dsh web`。
-
-> 前置要求（所有方式）：PATH 里有 `pnpm`（没有则 `corepack enable pnpm`）。
+> 前置要求：PATH 里有 `pnpm`（没有则 `corepack enable pnpm`）。
 > 装完后 `dsh.profile.bundles` 会自动加入 `dsh-session-html-export`，无需手动改配置。
 > 若你本机的 `dsh` 是 shell 别名（映射到 `dsh web`），请用 `npx --yes @deepseek-ai/dsh plugin …` 绕过别名执行插件管理子命令。
 
