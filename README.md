@@ -52,25 +52,6 @@ dsh plugin --profile web add dsh-session-html-export
 - 在输入框输入 `/export-html` 并回车，或点击会话头部 **HTML export** 按钮
 - 下载完成后用浏览器打开 `dsh-session-<id>.html`
 
-## 原理
-
-- 宿主侧（`lib/index.js`）注册 cordis 命令 `/export-html` 与 HTTP 路由 `GET /export/session-html?sessionId=<id>`；路由经 `webServer` 服务挂载（`ctx.inject(["webServer"], …)`，Web 服务未就绪时延迟到其可用），与内置 `/api/session.export`（ZIP 导出）并存
-- 会话数据取自 `sessionQuery.readSession(sessionId)`（完整的 raw 事件日志），图片经 `attachments.readImage` 还原为 base64 内联
-- `lib/convert.js` 把 DSH 事件日志（`user/message`、`assistant/message`、`tool/result`、`command/run`、`compaction/summary`、`session/title` …）映射为导出模板的消息/工具/命令/压缩事件条目；压缩替换（`surfaceOp.replace`）由相邻的 `compaction/summary` 事件呈现，不重复显示
-- 浏览器侧（`lib/client.js`）监听 `command/executed` 触发下载，并在会话头部注入按钮与对话框
-- 模板（`lib/template/`）移植自 pi-export 的 HTML 导出模板，vendored `marked` 与 `highlight.js`（均保留上游许可证）
-
-## 开发 / 测试
-
-```bash
-npm install       # 安装 devDependencies（cordis、jsdom，仅开发/CI 需要）
-npm test          # 语法 + WCAG 对比度 + 真实会话转换 + jsdom 冒烟 + cordis 接线 + 客户端 bundle
-```
-
-没有真实会话日志时，转换/渲染相关断言自动跳过：`SAMPLE_SESSION=/path/to/session.jsonl npm test` 可开启。CI（GitHub Actions）在 push / PR 时跑 Node 20/22/24 全矩阵；打 `v*` tag 且配置了 `NPM_TOKEN` secret 时自动发布 npm。
-
-已针对真实 harness 启动流程做过端到端验证：`dsh plugin add` 一键挂载、`/export/session-html` 路由 200（独立 HTML）、非法 Host/缺参/未知会话分别返回 403/400/404、客户端 bundle 正常进入 `__DSH_BOOT__` 引导图。
-
 ## 许可证
 
 MIT。模板与 vendored 库（marked MIT、highlight.js BSD-3-Clause）版权归各自作者。
