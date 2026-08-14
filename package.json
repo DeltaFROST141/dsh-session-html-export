@@ -30,6 +30,10 @@
     "LICENSE"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeltaFROST141/dsh-session-html-export.git"
+  },
   "engines": {
     "node": ">=20"
   },

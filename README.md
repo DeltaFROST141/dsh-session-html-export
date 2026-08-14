@@ -31,17 +31,21 @@ dsh plugin --profile web add file:/绝对路径/dsh-session-html-export
 dsh web
 ```
 
-> 前置要求：PATH 里有 `pnpm`（没有则 `corepack enable pnpm`）。
-> 装完后 `dsh.profile.bundles` 会自动加入 `dsh-session-html-export`，无需手动改配置。
-> 若你本机的 `dsh` 是 shell 别名（映射到 `dsh web`），请用 `npx --yes @deepseek-ai/dsh plugin …` 绕过别名执行插件管理子命令。
-
-**发布到 npm / GitHub 之后（可选，体验最优）**
-
-只要 `npm publish` 或推到 GitHub 仓库，安装就退化为一条标准命令，且升级走版本号：
+**方式三（给其他人用 / 正式分发）：GitHub / npm 一条命令**
 
 ```bash
+# GitHub（本仓库）
+dsh plugin --profile web add github:DeltaFROST141/dsh-session-html-export
+
+# 或 npm 发布后
 dsh plugin --profile web add dsh-session-html-export
 ```
+
+升级走版本号（`dsh plugin add` 重跑即取最新版），安装后同样重启 `dsh web`。
+
+> 前置要求（所有方式）：PATH 里有 `pnpm`（没有则 `corepack enable pnpm`）。
+> 装完后 `dsh.profile.bundles` 会自动加入 `dsh-session-html-export`，无需手动改配置。
+> 若你本机的 `dsh` 是 shell 别名（映射到 `dsh web`），请用 `npx --yes @deepseek-ai/dsh plugin …` 绕过别名执行插件管理子命令。
 
 ## 使用
 
@@ -59,8 +63,11 @@ dsh plugin --profile web add dsh-session-html-export
 ## 开发 / 测试
 
 ```bash
-npm test          # 语法检查 + 真实会话转换 + 生成 HTML 的 jsdom 冒烟测试
+npm install       # 安装 devDependencies（cordis、jsdom，仅开发/CI 需要）
+npm test          # 语法 + WCAG 对比度 + 真实会话转换 + jsdom 冒烟 + cordis 接线 + 客户端 bundle
 ```
+
+没有真实会话日志时，转换/渲染相关断言自动跳过：`SAMPLE_SESSION=/path/to/session.jsonl npm test` 可开启。CI（GitHub Actions）在 push / PR 时跑 Node 20/22/24 全矩阵；打 `v*` tag 且配置了 `NPM_TOKEN` secret 时自动发布 npm。
 
 已针对真实 harness 启动流程做过端到端验证：`dsh plugin add` 一键挂载、`/export/session-html` 路由 200（独立 HTML）、非法 Host/缺参/未知会话分别返回 403/400/404、客户端 bundle 正常进入 `__DSH_BOOT__` 引导图。
 
