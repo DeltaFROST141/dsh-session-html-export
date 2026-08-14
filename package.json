@@ -1,0 +1,57 @@
+{
+  "name": "dsh-session-html-export",
+  "version": "0.1.1",
+  "description": "DeepSeek Harness plugin: export a session as a standalone, offline-viewable HTML file (sidebar tree, filters, thinking toggle, tool cards, ANSI-style output).",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/convert.js",
+    "lib/render.js",
+    "lib/theme.js",
+    "lib/template/template.html",
+    "lib/template/template.css",
+    "lib/template/template.js",
+    "lib/template/vendor/marked.min.js",
+    "lib/template/vendor/highlight.min.js",
+    "lib/types/**/*.d.ts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-primitives"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node test/run-tests.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "jsdom": "^26.0.0"
+  }
+}

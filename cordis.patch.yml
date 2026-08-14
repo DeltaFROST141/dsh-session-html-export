@@ -1,0 +1,9 @@
+# dsh-session-html-export bundle patch
+#
+# This file is the `dsh.bundle.patch` layer of the package: installing with
+# `dsh plugin --profile <name> add dsh-session-html-export` reconciles
+# `dsh.profile.bundles` and the profile boot merges this single `insert` of
+# the plugin row. No profile file edits needed.
+- insert:
+    - id: session-html-export
+      name: 'dsh-session-html-export'

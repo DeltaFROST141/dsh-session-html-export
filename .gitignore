@@ -1,0 +1,5 @@
+node_modules/
+test/.out/
+*.tgz
+.DS_Store
+npm-debug.log*
